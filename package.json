@@ -1,0 +1,23 @@
+{
+  "name": "sam-w-domu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cyfrowa adaptacja papierowej gry „SAM w DOMu\"",
+  "scripts": {
+    "grafika": "node narzedzia/wytnij.mjs",
+    "build": "node narzedzia/build.mjs",
+    "test": "node --test \"testy/*.test.mjs\"",
+    "symulacja": "node testy/symulacja.mjs",
+    "partie": "node testy/ui-bot.mjs 4 telefon 1",
+    "ekrany": "node testy/wznowienie.mjs && node testy/usterki.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/la-belle-aurore": "^5.3.1",
+    "@fontsource/lora": "^5.3.1",
+    "@fontsource/purple-purse": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}
