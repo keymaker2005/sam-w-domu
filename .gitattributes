@@ -1,0 +1,5 @@
+# Pliki mają wychodzić z repozytorium takie, jak weszły: gra złożona z kodu jest co do bajtu równa wydaniu.
+* text=auto eol=lf
+wydania/** -text
+# Gotowa gra to 3 MB w długich liniach: bez podglądu różnic i poza statystyką języków.
+wydania/*.html -diff linguist-generated
