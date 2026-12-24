@@ -5,7 +5,7 @@
 Rodzaj: **próba** (jednorazowa niespodzianka na święta). Po pokazaniu właściciel decyduje: rozwijamy czy zostaje.
 
 ## 1. Zasady są autora
-Autor papierowej gry podpisuje się **jaszkin** (małą literą; potwierdził właściciel 24.12.2026). W podpisie na stronie 1 „k” wygląda jak h, a „n” jak v.
+Autor papierowej gry podpisuje się **jaszkin** (małą literą; potwierdził właściciel 24.12.2026). W podpisie na stronie 1 „k” wygląda jak h, a „n” jak v, dlatego na ekranie tytułowym obok oryginalnego rysunku stoi czytelne „jaszkin”.
 
 Źródło: PDF „SAM w DOMu v1 DC" (6 stron A4). Zasad nie poprawiamy, nie dodajemy mechanik, tekstów z tabel nie zmieniamy.
 

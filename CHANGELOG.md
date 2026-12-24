@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 1.0.2 — 24.12.2026
+- Ekran tytułowy: obok rysunku podpisu jest czytelne „jaszkin”, bo rysowane „k” i „n” łatwo odczytać jako h i v (zgoda właściciela 24.12.2026).
+
 ## 1.0.1 — 24.12.2026
 - Podpis autora: było „jaszhiv” (źle odczytane z rysunku), jest „jaszkin”. Dotyczy stopki pamiątki i opisu rysunku podpisu na ekranie tytułowym; sam rysunek podpisu bez zmian.
 
