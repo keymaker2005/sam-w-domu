@@ -69,7 +69,7 @@ export function tytul() {
       h("div.diorama", { "aria-hidden": "true" }, h("div.gr-dom", {}, A("dom", 40, 78, 650, 300), A("dziecko", 40, 78, 650, 300, "dziecko"), lina, h("div.komin", {}, dymy)), h("div.gr-auto", {}, A("furgonetka", 2008, 210, 472, 170), A("plot", 2008, 210, 472, 170)), h("div.gr-bandyci", {}, img("bandyta1"), img("bandyta2"))),
       h("div.zaspa", { "aria-hidden": "true" }, h("canvas.zaspa-brzeg"))),
     h("div.menu-tytul", {}, zap && zap.faza !== "final" ? guzik("Gram dalej", { rodzaj: "glowny", klik: wczytaj, opis: zap.postac.imie ? `${zap.postac.imie}, ${opisFazy(zap)}` : opisFazy(zap) }) : null, guzik(zap && zap.faza !== "final" ? "Nowa partia" : "Zagraj", { rodzaj: zap && zap.faza !== "final" ? "zwykly" : "glowny", klik: grajNowa }), h("div.menu-male", {}, guzik("Zasady", { ik: "ksiazka", klik: () => zasady() }), guzik("Album finałów", { ik: "medal", opis: `${ile} z 12`, klik: oknoAlbumu }), zap?.faza === "final" ? guzik("Ostatni finał", { ik: "zeszyt", opis: "plan i pamiątka", klik: () => { D.odblokuj(); wznowPartie(zap); } }) : null)),
-    h("p.autor", {}, h("span", {}, "Gra, zasady i rysunki:"), img("podpis", "podpis", "jaszhiv"), h("span", {}, "Wersja cyfrowa papierowej gry na jedną osobę.")));
+    h("p.autor", {}, h("span", {}, "Gra, zasady i rysunki:"), img("podpis", "podpis", "jaszkin"), h("span", {}, "Wersja cyfrowa papierowej gry na jedną osobę.")));
   zaspa(e.querySelector(".zaspa-brzeg")); platki(e.querySelector(".platki"));
 }
 const opisFazy = (q) => ({ postac: "początek", powod: "początek", bandyci: "początek", poranek: "poranek", poludnie: "zakupy", przygotowania: `przygotowania, ${15 + q.godzina}:00`, kryjowka: "szukam kryjówki", bitwa: `bitwa, Guzy: ${q.guzy}` })[q.faza] ?? "";

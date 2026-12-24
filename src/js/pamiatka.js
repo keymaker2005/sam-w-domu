@@ -23,7 +23,7 @@ export async function rysujPamiatke(s, d) {
   // prawa kolumna: finał i notatki
   const PX = 790, PW = 400; T(dobry ? "Dobry finał!" : "Zły finał…", PX, 262, PP(40), dobry ? "#25783f" : "#e81818", -1.5); const sc = K.plotno(400, 225, 2); await rysujScene(sc, dobry, s.final.nr, 0); g.drawImage(sc, PX, 282, 400, 225); T(d.tytul, PX, 548, PP(27)); g.fillStyle = "#000"; g.font = LO(18); y = zawin(g, d.tekst, PX, 580, PW, 26);
   T("GUZY:", PX, y + 34, PP(24)); T(String(s.guzy), PX + 96, y + 36, PP(32), "#e81818"); T("WKURZENIE:", PX + 160, y + 34, PP(24)); T(String(s.wkurzenie), PX + 336, y + 36, PP(32), "#e81818"); y += 84; T("WAŻNE notatki!", PX, y, PP(28), "#000", -1.4); y += 38; g.font = AU(24); const not = s.dziennik.filter((n) => !/myszkują/.test(n.t)); for (const n of not) { if (y > H - 112) { g.fillText("…", PX, y); break; } g.fillStyle = "#3255a4"; g.font = LO(15, "bold"); g.fillText(n.g, PX, y); g.fillStyle = "#000"; g.font = AU(23); y = zawin(g, n.t, PX + 58, y, PW - 58, 25, 2) + 3; }
-  g.drawImage(await obraz("prezenty"), 60, H - 112, 118, 88); T("SAM w DOMu, wersja cyfrowa. Gra, zasady i rysunki: jaszhiv", 200, H - 44, LO(17), "#435060"); return c;
+  g.drawImage(await obraz("prezenty"), 60, H - 112, 118, 88); T("SAM w DOMu, wersja cyfrowa. Gra, zasady i rysunki: jaszkin", 200, H - 44, LO(17), "#435060"); return c;
 }
 
 export async function pamiatka(s, d) {
