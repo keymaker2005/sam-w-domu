@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Cyfrowa adaptacja papierowej gry „SAM w DOMu\"",
   "config": {
-    "plik": "SAM w DOMu 1.1.html"
+    "plik": "SAM w DOMu.html"
   },
   "scripts": {
     "grafika": "node narzedzia/wytnij.mjs",

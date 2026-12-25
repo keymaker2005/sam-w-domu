@@ -1,17 +1,17 @@
 # Stan — 25.12.2026
 
-**Gdzie jesteśmy:** wersja 1.1.1 jest na publicznej stronie od 25.12.2026. To 1.1.0 (powstała po uwagach autora papierowej gry, który podpisuje się „jaszkin”; właściciel: „Tak” na podmianę) z poprawionym dźwiękiem po zgłoszeniu właściciela z iPhone'a: „Nie mam dźwięku w artefakcie”. Właściciel potwierdził na iPhonie 25.12.2026: „Tak, słychać”. Autor po otwarciu gry (25.12.2026): „A jakie zmiany? Bo na pierwszy rzut oka nie widze roznicy”. Właściciel dostał dla niego wiadomość i obrazek `../SAM w DOMu 1.1.1 - co nowego.png`. Czekamy na odpowiedzi autora.
+**Gdzie jesteśmy:** wersja 1.1.1 jest na publicznej stronie od 25.12.2026. To 1.1.0 (powstała po uwagach autora papierowej gry, który podpisuje się „jaszkin”; właściciel: „Tak” na podmianę) z poprawionym dźwiękiem po zgłoszeniu właściciela z iPhone'a: „Nie mam dźwięku w artefakcie”. Właściciel potwierdził na iPhonie 25.12.2026: „Tak, słychać”. Autor po otwarciu gry (25.12.2026): „A jakie zmiany? Bo na pierwszy rzut oka nie widze roznicy”. Właściciel dostał dla niego wiadomość i obrazek `wydania/SAM w DOMu 1.1.1 - co nowego.png`. Czekamy na odpowiedzi autora.
 
 **Dlaczego różnicy nie widać od razu:** ekran tytułowy i wstęp są w 1.0.2 i 1.1.1 identyczne co do piksela; pierwsza różnica to portret, po „Zagraj” i „No to zaczynamy”. „Gram dalej” ze starej partii ją omija. Link otwiera się bez logowania i sam przechodzi na nowsze wersje (był publiczny już przy 1.0.0, a obcy widzi podpis z 1.0.2); numeru wersji z zewnątrz nie dało się odczytać.
 
 **Gdzie leży gra**
 - strona (1.1.1): https://claude.ai/artifact/6Uy8hLdfeo9nbrgmnkhgSz (publiczna od 24.12.2026: otworzy ją każdy, kto ma link),
-- plik `../SAM w DOMu 1.1.html`: to samo co strona, działa bez internetu (kopia: `wydania/SAM w DOMu 1.1.1.html`),
-- plik `../SAM w DOMu.html`: poprzednia wersja 1.0.2.
+- plik `wydania/SAM w DOMu 1.1.1.html`: to samo co strona, działa bez internetu; obok leżą wszystkie starsze wersje,
+- kod i historia: prywatne repozytorium https://github.com/keymaker2005/sam-w-domu (od 25.12.2026, na prośbę właściciela), na Windows `Code\sam-w-domu`.
 
 **Jak zmienić stronę:** każda zmiana za osobną zgodą właściciela; zapis wymaga podania, że strona jest publiczna. Partia zaczęta w 1.0.2 gra się dalej w 1.1.
 
-**Jak cofnąć:** na stronie z historii wersji (1.0.2 to `1798139748-2aed`, 1.1.0 to `1798167018-5baf`, 1.1.1 to `1798197160-13ac`); egzemplarze wszystkich wersji są w `wydania/`, źródła 1.0.2 w `wydania/zrodla-1.0.2.tar.gz`. W 1.0.0 podpis jest błędny, więc jej nie rozsyłaj.
+**Jak cofnąć:** na stronie z historii wersji (1.0.2 to `1798139748-2aed`, 1.1.0 to `1798167018-5baf`, 1.1.1 to `1798197160-13ac`); pliki wszystkich wersji są w `wydania/`, a kod każdej pod znacznikiem od `v1.0.0` do `v1.1.1`. W 1.0.0 podpis jest błędny, więc jej nie rozsyłaj.
 
 **Uwagi autora do 1.0.2:** świetne jak na MVP, „sporo do poprawienia” (listy jeszcze nie podał); jako artefakt mało praktyczne do udostępniania; „jak wszystko robi za ciebie”, gra skróciła się z 40–45 minut do 10; sporo dopisanych treści; boi się zmian zasad, bo wygrana ma być celowo łatwa. Właściciel: „kwestia dobrego gameplay loopu i zmiany wagi akcji”.
 

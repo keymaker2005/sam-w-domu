@@ -1,6 +1,6 @@
 // Wspólne uruchamianie gry w przeglądarce do prób i zrzutów.
 import { chromium } from "playwright"; import fs from "node:fs"; import path from "node:path"; import { pathToFileURL, fileURLToPath } from "node:url";
-const PROJEKT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."); export const GRA = path.join(PROJEKT, "..", JSON.parse(fs.readFileSync(path.join(PROJEKT, "package.json"), "utf8")).config.plik);
+const PROJEKT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."); export const GRA = path.join(PROJEKT, JSON.parse(fs.readFileSync(path.join(PROJEKT, "package.json"), "utf8")).config.plik);
 export const EKRANY = { telefon: { width: 390, height: 844, dpr: 2, dotyk: true }, maly: { width: 360, height: 640, dpr: 2, dotyk: true }, komputer: { width: 1366, height: 768, dpr: 1 }, duzy: { width: 1680, height: 1000, dpr: 1 }, tablet: { width: 820, height: 1180, dpr: 1, dotyk: true }, poziom: { width: 844, height: 390, dpr: 2, dotyk: true } };
 export async function otworz(ekran = "telefon", { kostki = null, plik = GRA, ruch = "no-preference", ust = null, partia = null } = {}) {
   const exe = process.env.LOCALAPPDATA + "/ms-playwright/chromium-1248/chrome-win64/chrome.exe"; const e = EKRANY[ekran]; const b = await chromium.launch({ executablePath: fs.existsSync(exe) ? exe : undefined, args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"] });

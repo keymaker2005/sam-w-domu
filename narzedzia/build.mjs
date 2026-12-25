@@ -1,8 +1,8 @@
 // Składa grę w jeden plik HTML: node narzedzia/build.mjs [ścieżka wyniku]
 import { build } from "esbuild"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), R = (...p) => path.join(root, ...p), cz = (...p) => fs.readFileSync(R(...p), "utf8");
-const pakiet = JSON.parse(cz("package.json")), wynik = process.argv[2] ? path.resolve(process.argv[2]) : R("..", pakiet.config.plik);
-const kod = (await build({ entryPoints: [R("src/js/main.js")], bundle: true, format: "esm", write: false, charset: "utf8", target: "es2022", legalComments: "none", define: { __WERSJA__: JSON.stringify(pakiet.version.replace(/\.0$/, "")) } })).outputFiles[0].text;
+const pakiet = JSON.parse(cz("package.json")), wynik = process.argv[2] ? path.resolve(process.argv[2]) : R(pakiet.config.plik);
+const kod = (await build({ absWorkingDir: root, entryPoints: [R("src/js/main.js")], bundle: true, format: "esm", write: false, charset: "utf8", target: "es2022", legalComments: "none", define: { __WERSJA__: JSON.stringify(pakiet.version.replace(/\.0$/, "")) } })).outputFiles[0].text;
 const atlas = JSON.parse(cz("src/grafika/atlas.json")), b64 = (n) => `data:image/webp;base64,${fs.readFileSync(R("src/grafika", n + ".webp")).toString("base64")}`;
 // tylko grafiki użyte w kodzie (także składane, np. "kartka" + numer)
 const skladane = /^(kartka[1-6]|nr[1-6]|wejscie[A-F]|ptaszek[12]|slad[1-3]|portret[12]|plan(Piwnica|Parter|Pietro|Poddasze))$/; const uzyte = Object.keys(atlas).filter((n) => skladane.test(n) || kod.includes(`"${n}"`) || new RegExp(`%${n} `).test(kod));

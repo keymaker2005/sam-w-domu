@@ -1,3 +1,5 @@
 node_modules/
 .env
 .DS_Store
+# plik roboczy z npm run build; wydane wersje są w wydania/
+/SAM w DOMu.html
