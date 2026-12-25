@@ -19,10 +19,10 @@ Cyfrowa adaptacja papierowej gry przyjaciela właściciela. Najpierw przeczytaj 
 | `npm test` | zasady: testy z PDF-a i 6000 partii automatu |
 | `npm run symulacja` | trudność gry (odsetek wygranych) |
 | `npm run partie` | automat przechodzi 4 pełne partie w przeglądarce |
-| `npm run ekrany` | wznawianie z każdej fazy, dawne usterki i „najpierw pomysł gracza” (po `build`); szybciej w częściach, np. `node testy/usterki.mjs "" 1/3`, ale nie więcej niż 6 przeglądarek naraz |
+| `npm run ekrany` | wznawianie z każdej fazy, dawne usterki, „najpierw pomysł gracza” i dźwięk (po `build`); szybciej w częściach, np. `node testy/usterki.mjs "" 1/3`, ale nie więcej niż 6 przeglądarek naraz |
 | `npm run grafika` | wycina rysunki od nowa ze `zrodla/` |
 
 ## Gdzie co jest
-`src/js/`: `silnik.js` zasady (bez ekranu i losowania), `gra.js` ekrany i przebieg, `plan.js` plan domu, `kredka.js` rysowanie kredką, `rysunki.js` nowe rysunki, `tresc.js` teksty, `zasady.js` okno zasad, `dzwiek.js` muzyka i efekty, `pamiatka.js` kartka z partii, `ui.js` przyciski, kostka, okna. `narzedzia/`: wycinanie, składanie, zrzuty. `testy/`: `zasady.test.mjs`, `ui-bot.mjs`.
+`src/js/`: `silnik.js` zasady (bez ekranu i losowania), `gra.js` ekrany i przebieg, `plan.js` plan domu, `kredka.js` rysowanie kredką, `rysunki.js` nowe rysunki, `tresc.js` teksty, `zasady.js` okno zasad, `dzwiek.js` muzyka i efekty, `pamiatka.js` kartka z partii, `ui.js` przyciski, kostka, okna. `narzedzia/`: wycinanie, składanie, zrzuty. `testy/`: `zasady.test.mjs`, `ui-bot.mjs`, `dzwiek.mjs` (sygnał i głośność; inne testy grają z wyłączoną blokadą dźwięku, więc ciszy nie wykryją).
 
 Zrzuty do obejrzenia: `narzedzia/przegladarka.mjs` (`otworz("telefon")`) i gotowe stany partii w `narzedzia/stany.mjs`. Zielone testy to nie „gotowe": obejrzyj ekran na telefonie i komputerze.

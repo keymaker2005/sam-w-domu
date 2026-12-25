@@ -3,26 +3,55 @@
 // „Deck the Halls" i „We Wish You a Merry Christmas" (tradycyjne), „W grocie króla gór" (Grieg, 1875).
 let ctx = null, glowny, muz, efekt, szum;
 const stan = { efekty: true, muzyka: true, tempo: 1 };
-let graj = null, zegar = null;
+let graj = null, zegar = null, znak = null, cierpliwosc = 3000, czeka = null, podklad = null;
+const glMuzyki = () => (stan.muzyka ? 0.34 * (graj?.u.gl ?? 1) : 0), glEfektow = () => (stan.efekty ? 1.1 : 0);
 
 const POLTON = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const hz = (n) => { const [, l, z, o] = n.match(/^([A-G])([#b]?)(\d)$/); return 440 * 2 ** ((POLTON[l] + (z === "#" ? 1 : z === "b" ? -1 : 0) + (+o - 4) * 12 - 9) / 12); };
 
-export function odblokuj() { // tylko z kliknięcia
-  if (!ctx) {
-    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
-    try { ctx = new A(); } catch { return; }
-    const komp = ctx.createDynamicsCompressor(); komp.threshold.value = -14; komp.ratio.value = 5; komp.connect(ctx.destination);
-    glowny = ctx.createGain(); glowny.gain.value = 1.8; glowny.connect(komp);
-    muz = ctx.createGain(); muz.gain.value = stan.muzyka ? 0.34 : 0; muz.connect(glowny);
-    efekt = ctx.createGain(); efekt.gain.value = stan.efekty ? 0.9 : 0; efekt.connect(glowny);
-    szum = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = szum.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  }
-  if (ctx.state === "suspended") ctx.resume().catch(() => {});
+function zbuduj() {
+  const A = window.AudioContext || window.webkitAudioContext; if (!A) return false; const stary = ctx;
+  try { ctx = new A(); } catch { return false; }
+  stary?.close?.().catch(() => {}); podklad?.pause(); if (graj) { graj.i = graj.takt = 0; clearInterval(zegar); zegar = null; }
+  const komp = ctx.createDynamicsCompressor(); komp.threshold.value = -14; komp.ratio.value = 5; const przed = ctx.createGain(), limit = ctx.createDynamicsCompressor(); przed.gain.value = 0.6; limit.threshold.value = -9; limit.knee.value = 0; limit.ratio.value = 20; limit.attack.value = 0.001; limit.release.value = 0.06; komp.connect(przed); przed.connect(limit); limit.connect(ctx.destination); // ogranicznik: głośniej, ale bez trzasków
+  glowny = ctx.createGain(); glowny.gain.value = 2.6; glowny.connect(komp);
+  muz = ctx.createGain(); muz.gain.value = glMuzyki(); muz.connect(glowny);
+  efekt = ctx.createGain(); efekt.gain.value = glEfektow(); efekt.connect(glowny);
+  szum = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = szum.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return true;
 }
-export const ustaw = (co, wl) => { stan[co] = wl; if (!ctx) return; const g = co === "muzyka" ? muz : efekt; g.gain.setTargetAtTime(wl ? (co === "muzyka" ? 0.34 : 0.9) : 0, ctx.currentTime, 0.08); };
+// Przeglądarka włącza dźwięk dopiero przy geście, telefon dopiero po oderwaniu palca, a rozmowa i blokada ekranu go zatrzymują.
+// Dlatego próbujemy przy każdym dotknięciu, kliknięciu i klawiszu. Gdy mimo prób zegar dźwięku stoi ponad 3 sekundy, budujemy wszystko od nowa
+// (nie szybciej, bo słuchawki Bluetooth potrafią ruszać ponad sekundę; kolejna próba czeka dwa razy dłużej, a samo przewijanie palcem się nie liczy).
+export function odblokuj() {
+  const t = performance.now(), stoi = !!ctx && znak?.czas === ctx.currentTime, wolno = navigator.userActivation?.isActive !== false;
+  if (!ctx || ctx.state === "closed" || (stoi && wolno && t - znak.kiedy > cierpliwosc)) { if (stoi) cierpliwosc = Math.min(cierpliwosc * 2, 12000); if (!zbuduj()) return; znak = { czas: ctx.currentTime, kiedy: t }; }
+  else if (!stoi) { cierpliwosc = 3000; znak = { czas: ctx.currentTime, kiedy: t }; }
+  if (ctx.state === "running") gotowe(); else ctx.resume().then(gotowe, () => {});
+  sesja(true);
+}
+function gotowe() { if (ctx?.state !== "running") return; wznow(); const c = czeka; czeka = null; if (c && performance.now() - c.kiedy < 400) dzwiek(c.nazwa, c.arg); }
+// iPhone i iPad traktują dźwięk liczony przez stronę jak dzwonek: wyciszony telefon go ucisza, choć filmy grają. Cichy plik w pętli (tylko tam) stawia grę obok filmów.
+// Tylko gdy gra muzyka: kto ją wyłączy, temu gra nie przerywa własnej muzyki ani podcastu.
+const JABLKO = typeof navigator !== "undefined" && (/iP(hone|ad|od)/.test(navigator.userAgent + navigator.platform) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+function cichyPlik() { // ćwierć sekundy ciszy: WAV, 16 bitów, mono, tyle próbek na sekundę, ile ma reszta dźwięku
+  const hz = Math.min(48000, ctx?.sampleRate ?? 48000), n = 2 * Math.round(hz / 4), b = new Uint8Array(44 + n), v = new DataView(b.buffer), napis = (p, s) => { for (let i = 0; i < s.length; i++) b[p + i] = s.charCodeAt(i); };
+  napis(0, "RIFF"); v.setUint32(4, 36 + n, true); napis(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, hz, true); v.setUint32(28, hz * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); napis(36, "data"); v.setUint32(40, n, true);
+  return "data:audio/wav;base64," + btoa(String.fromCharCode(...b));
+}
+function sesja(widac = !document.hidden) {
+  if (!JABLKO) return;
+  if (!widac || !stan.muzyka || !graj) { if (podklad?.getAttribute("src")) { podklad.pause(); podklad.removeAttribute("src"); podklad.load(); } return; } // bez pliku nic nie wisi na ekranie blokady
+  if (!podklad) { podklad = new Audio(); podklad.loop = true; podklad.setAttribute("x-webkit-airplay", "deny"); podklad.disableRemotePlayback = true; } // jeden na całą grę: iPhone pamięta, że gracz go już włączył
+  if (podklad.error || !podklad.getAttribute("src")) podklad.src = cichyPlik();
+  if (podklad.paused) podklad.play()?.catch(() => {});
+}
+export const ustaw = (co, wl) => { stan[co] = wl; if (!ctx) return; (co === "muzyka" ? muz : efekt).gain.setTargetAtTime(co === "muzyka" ? glMuzyki() : glEfektow(), ctx.currentTime, 0.08); sesja(); };
 export const jest = (co) => stan[co];
-if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => {}); else ctx.resume().catch(() => {}); });
+export const slychac = () => ctx?.state === "running";
+if (typeof document !== "undefined") {
+  for (const z of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) addEventListener(z, odblokuj, { capture: true, passive: true });
+  document.addEventListener("visibilitychange", () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => {}); else ctx.resume().then(gotowe, () => {}); sesja(); });
+}
 
 // ── instrumenty ──
 function nuta(t, f, dl, { typ = "sine", gl = 0.3, atak = 0.004, wyj = muz, opad = null, do_ = null, filtr = null } = {}) {
@@ -42,32 +71,32 @@ const dzwonki = (t, gl = 0.035) => { for (const [d, k] of [[0, 1], [0.03, 0.6]])
 // ── utwory: [nuta, ćwierćnuty] ──
 const N = (t) => t.trim().split(/\s+/).map((x) => { const [n, d] = x.split(":"); return [n === "-" ? null : n, +d]; });
 const UTWORY = {
-  cicha: { bpm: 84, takt: 3, inst: pozytywka, okt: 1, akordy: "C C C C G G C C F F C C F F C C G G C C C G C C".split(" "),
+  cicha: { gl: 1.2, bpm: 84, takt: 3, inst: pozytywka, okt: 1, akordy: "C C C C G G C C F F C C F F C C G G C C C G C C".split(" "),
     mel: N("G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:3 -:3") },
-  jingle: { bpm: 168, takt: 4, inst: pizz, okt: 1, dzwonki: true, akordy: "C C C F F G G C C C C F F G G C C C C C F C D G C C C C F C G C".split(" "),
+  jingle: { gl: 2.8, bpm: 168, takt: 4, inst: pizz, okt: 1, dzwonki: true, akordy: "C C C F F G G C C C C F F G G C C C C C F C D G C C C C F C G C".split(" "),
     mel: N("G3:1 E4:1 D4:1 C4:1 G3:3 G3:.5 G3:.5 G3:1 E4:1 D4:1 C4:1 A3:4 A3:1 F4:1 E4:1 D4:1 B3:4 G4:1 G4:1 F4:1 D4:1 E4:4 G3:1 E4:1 D4:1 C4:1 G3:4 G3:1 E4:1 D4:1 C4:1 A3:3 A3:1 A3:1 F4:1 E4:1 D4:1 G4:1 G4:1 G4:1 G4:1 A4:1 G4:1 F4:1 D4:1 C4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4") },
-  deck: { bpm: 132, takt: 4, inst: pizz, okt: 1, akordy: "C C G G C C G G G C G D C C F G".split(" "),
+  deck: { gl: 2.4, bpm: 132, takt: 4, inst: pizz, okt: 1, akordy: "C C G G C C G G G C G D C C F G".split(" "),
     mel: N("G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 D4:1.5 E4:.5 F4:1 D4:1 E4:1.5 F4:.5 G4:1 D4:1 E4:.5 F#4:.5 G4:1 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 A4:.5 A4:.5 A4:.5 A4:.5 G4:1.5 F4:.5 E4:1 D4:1 C4:2") },
-  grota: { bpm: 104, takt: 4, inst: pizz, okt: 0, skradanie: true, akordy: "B B B B F# F# F# F#".split(" "),
+  grota: { gl: 2.4, bpm: 104, takt: 4, inst: pizz, okt: 0, skradanie: true, akordy: "B B B B F# F# F# F#".split(" "),
     mel: N("B2:.5 C#3:.5 D3:.5 E3:.5 F#3:.5 D3:.5 F#3:1 F3:.5 C#3:.5 F3:1 E3:.5 C3:.5 E3:1 B2:.5 C#3:.5 D3:.5 E3:.5 F#3:.5 D3:.5 F#3:.5 B3:.5 A3:.5 F#3:.5 D3:.5 F#3:.5 A3:2 F#3:.5 G#3:.5 A#3:.5 B3:.5 C#4:.5 A#3:.5 C#4:1 D4:.5 A#3:.5 D4:1 C#4:.5 A#3:.5 C#4:1 F#3:.5 G#3:.5 A#3:.5 B3:.5 C#4:.5 A#3:.5 C#4:1 D4:.5 A#3:.5 D4:1 C#4:2") },
-  wesolych: { bpm: 176, takt: 3, przed: 1, inst: pozytywka, okt: 1, dzwonki: true, akordy: "G C A D B E C G G D A D G G C G".split(" "),
+  wesolych: { gl: 0.9, bpm: 176, takt: 3, przed: 1, inst: pozytywka, okt: 1, dzwonki: true, akordy: "G C A D B E C G G D A D G G C G".split(" "),
     mel: N("D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1 B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:2 D4:1 G4:1 G4:1 G4:1 F#4:2 F#4:1 G4:1 F#4:1 E4:1 D4:2 A4:1 B4:1 A4:1 G4:1 D5:1 D4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:2") },
-  smutna: { bpm: 76, takt: 4, inst: pozytywka, okt: 1, akordy: "A A A A D A E E A A A A D A E A".split(" "), moll: true,
+  smutna: { gl: 1.2, bpm: 76, takt: 4, inst: pozytywka, okt: 1, akordy: "A A A A D A E E A A A A D A E A".split(" "), moll: true,
     mel: N("C5:1 C5:1 C5:2 C5:1 C5:1 C5:2 C5:1 E5:1 A4:1.5 B4:.5 C5:4 D5:1 D5:1 D5:1.5 D5:.5 D5:1 C5:1 C5:1 C5:.5 C5:.5 C5:1 B4:1 B4:1 C5:1 B4:2 E5:2 C5:1 C5:1 C5:2 C5:1 C5:1 C5:2 C5:1 E5:1 A4:1.5 B4:.5 C5:4 D5:1 D5:1 D5:1.5 D5:.5 D5:1 C5:1 C5:1 C5:.5 C5:.5 E5:1 E5:1 D5:1 B4:1 A4:4") },
 };
 
 export function muzyka(nazwa, { raz = false } = {}) {
-  if (graj?.nazwa === nazwa) return; graj = nazwa ? { nazwa, raz, u: UTWORY[nazwa], i: 0, t: 0, takt: 0, tt: 0 } : null; clearInterval(zegar); zegar = null; if (graj && ctx) start();
+  if (graj?.nazwa === nazwa) return; graj = nazwa ? { nazwa, raz, u: UTWORY[nazwa], i: 0, t: 0, takt: 0, tt: 0 } : null; clearInterval(zegar); zegar = null; if (!ctx) return; if (graj) start(); sesja();
 }
 export const tempo = (x) => { stan.tempo = x; };
-function start() { graj.t = graj.tt = ctx.currentTime + 0.15; if (graj.u.przed) graj.tt += (graj.u.przed * 60) / (graj.u.bpm * stan.tempo); zegar = setInterval(krok, 60); }
+function start() { muz.gain.setTargetAtTime(glMuzyki(), ctx.currentTime, 0.02); graj.t = graj.tt = ctx.currentTime + 0.15; if (graj.u.przed) graj.tt += (graj.u.przed * 60) / (graj.u.bpm * stan.tempo); zegar = setInterval(krok, 60); }
 export function wznow() { if (graj && ctx && !zegar) start(); }
 function krok() {
   if (!graj || !ctx || ctx.state !== "running") return; const { u } = graj, teraz = ctx.currentTime; if (graj.t < teraz - 0.5) { const d = teraz + 0.1 - graj.t; graj.t += d; graj.tt += d; }
   const beat = () => 60 / (u.bpm * (graj.nazwa === "grota" ? stan.tempo : 1));
   while (graj && graj.t < teraz + 0.25) {
     if (graj.i >= u.mel.length) { if (graj.raz) { clearInterval(zegar); zegar = null; graj = null; return; } graj.i = 0; const p = beat() * (graj.nazwa === "grota" ? 0 : 2); graj.t += p; graj.tt = graj.t + (u.przed ? u.przed * beat() : 0); graj.takt = 0; }
-    const [n, d] = u.mel[graj.i++]; if (n) u.inst(graj.t, hz(n) * 2 ** u.okt, d * beat()); graj.t += d * beat();
+    const [n, d] = u.mel[graj.i++]; if (n) { const f = hz(n) * 2 ** u.okt; u.inst(graj.t, f, d * beat()); if (u.skradanie) u.inst(graj.t, f * 2, d * beat(), 0.3); } graj.t += d * beat(); // oktawa wyżej, bo głośnik telefonu nie gra tak nisko
   }
   while (graj && graj.takt < u.akordy.length && graj.tt < teraz + 0.25) {
     const a = u.akordy[graj.takt], f = hz(a + "2"), b = beat(), moll = u.moll || (graj.nazwa === "wesolych" && a === "E");
@@ -104,7 +133,7 @@ const E = {
   przyneta: (t) => { for (let i = 0; i < 8; i++) nuta(t + i * 0.06, i % 2 ? 1760 : 1480, 0.05, { wyj: efekt, typ: "square", gl: 0.05, filtr: 3800 }); },
   zly: (t) => { for (const [i, f] of [392, 370, 349, 330].entries()) nuta(t + i * 0.34, f, i === 3 ? 1.1 : 0.3, { wyj: efekt, typ: "sawtooth", gl: 0.12, filtr: 1000, do_: i === 3 ? 285 : f * 0.985 }); },
 };
-export function dzwiek(nazwa, arg) { if (!ctx || !stan.efekty || ctx.state !== "running") return; try { E[nazwa]?.(ctx.currentTime + 0.01, arg); } catch { /* dźwięk nigdy nie zatrzymuje gry */ } }
+export function dzwiek(nazwa, arg) { if (!ctx || !stan.efekty) return; if (ctx.state !== "running") { czeka = { nazwa, arg, kiedy: performance.now() }; return; } try { E[nazwa]?.(ctx.currentTime + 0.01, arg); } catch { /* dźwięk nigdy nie zatrzymuje gry */ } }
 export const NAZWY = { efekty: Object.keys(E), utwory: Object.keys(UTWORY) };
 
 // Do testów: gra utwór lub efekt do pamięci i zwraca próbki.

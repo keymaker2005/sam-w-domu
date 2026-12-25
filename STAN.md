@@ -1,15 +1,15 @@
 # Stan — 25.12.2026
 
-**Gdzie jesteśmy:** wersja 1.1.0 jest na publicznej stronie od 25.12.2026 (właściciel: „Tak” na podmianę). Powstała po uwagach autora papierowej gry (podpisuje się „jaszkin”). Czekamy na jego odpowiedzi i wrażenia.
+**Gdzie jesteśmy:** wersja 1.1.1 jest na publicznej stronie od 25.12.2026. To 1.1.0 (powstała po uwagach autora papierowej gry, który podpisuje się „jaszkin”; właściciel: „Tak” na podmianę) z poprawionym dźwiękiem po zgłoszeniu właściciela z iPhone'a: „Nie mam dźwięku w artefakcie”. Czekamy na potwierdzenie z iPhone'a i na odpowiedzi autora.
 
 **Gdzie leży gra**
-- strona (1.1.0): https://claude.ai/artifact/6Uy8hLdfeo9nbrgmnkhgSz (publiczna od 24.12.2026: otworzy ją każdy, kto ma link),
-- plik `../SAM w DOMu 1.1.html`: to samo co strona, działa bez internetu (kopia w `wydania/`),
+- strona (1.1.1): https://claude.ai/artifact/6Uy8hLdfeo9nbrgmnkhgSz (publiczna od 24.12.2026: otworzy ją każdy, kto ma link),
+- plik `../SAM w DOMu 1.1.html`: to samo co strona, działa bez internetu (kopia: `wydania/SAM w DOMu 1.1.1.html`),
 - plik `../SAM w DOMu.html`: poprzednia wersja 1.0.2.
 
 **Jak zmienić stronę:** każda zmiana za osobną zgodą właściciela; zapis wymaga podania, że strona jest publiczna. Partia zaczęta w 1.0.2 gra się dalej w 1.1.
 
-**Jak cofnąć:** na stronie z historii wersji (1.0.2 to `1798139748-2aed`, 1.1.0 to `1798167018-5baf`); egzemplarze wszystkich wersji są w `wydania/`, źródła 1.0.2 w `wydania/zrodla-1.0.2.tar.gz`. W 1.0.0 podpis jest błędny, więc jej nie rozsyłaj.
+**Jak cofnąć:** na stronie z historii wersji (1.0.2 to `1798139748-2aed`, 1.1.0 to `1798167018-5baf`, 1.1.1 to `1798197160-13ac`); egzemplarze wszystkich wersji są w `wydania/`, źródła 1.0.2 w `wydania/zrodla-1.0.2.tar.gz`. W 1.0.0 podpis jest błędny, więc jej nie rozsyłaj.
 
 **Uwagi autora do 1.0.2:** świetne jak na MVP, „sporo do poprawienia” (listy jeszcze nie podał); jako artefakt mało praktyczne do udostępniania; „jak wszystko robi za ciebie”, gra skróciła się z 40–45 minut do 10; sporo dopisanych treści; boi się zmian zasad, bo wygrana ma być celowo łatwa. Właściciel: „kwestia dobrego gameplay loopu i zmiany wagi akcji”.
 
@@ -26,10 +26,15 @@
 - Rzut na policję „mniejszy lub równy” zamiast „mniejszy”: +9 do +16 punktów przy rozsądnej grze.
 - Partia „w pośpiechu” to w 1.1 ok. 80 kliknięć, tyle co w 1.0.2. Ile trwa partia z własnymi pomysłami, pokaże pole „Czas partii” w finale.
 
-**Sprawdzone na pliku 1.1.0:** 78 testów zasad (silnik i teksty autora identyczne z 1.0.2), 12 dawnych usterek, 35 sprawdzeń nowego sposobu gry, wznawianie z 9 faz, 10 pełnych partii automatu (telefon, mały telefon, tablet, komputer), cała partia w silnikach Safari i Firefox, dwie rundy testów świeżym okiem (5 testerów AI), gra w zamkniętej ramce bez pamięci przeglądarki. Strona po podmianie jest co do bajtu zgodna z plikiem.
+**Dźwięk (1.1.1), co ustalono**
+- iPhone przy wyciszonym telefonie ucisza dźwięk liczony przez stronę (WebAudio), a filmy i nagrania gra. Przełącznik `navigator.audioSession` w ramce strony nie działa (wymaga zgody na mikrofon, której ramka nie daje), dlatego na iPhonie i iPadzie obok muzyki leci cichy plik w pętli. Tylko gdy muzyka w grze jest włączona i dopiero po „Zagraj”.
+- To, że gra gra mimo wyciszenia, jest wyborem na prośbę właściciela o dźwięk; łatwo cofnąć (funkcja `sesja` w `dzwiek.js`).
+- Testy z `przegladarka.mjs` mają wyłączoną blokadę dźwięku i wyciszenie, więc ciszy nie wykryją. Robi to `testy/dzwiek.mjs`.
+
+**Sprawdzone na pliku 1.1.1:** 45 sprawdzeń startu dźwięku (mysz, dotyk, reguły iPhone'a odtworzone w Chromium), głośność 6 utworów, 78 testów zasad (silnik i teksty autora identyczne z 1.0.2), 12 dawnych usterek, 35 sprawdzeń sposobu gry, wznawianie z 9 faz, 4 pełne partie automatu (telefon, komputer), cała partia w silnikach Safari i Firefox, gra w zamkniętej ramce bez pamięci przeglądarki, przegląd kodu dźwięku świeżym okiem. Wersję 1.1.0 oglądało też 5 testerów AI. Strona po podmianie jest co do bajtu zgodna z plikiem.
 
 **Czeka na człowieka**
 - zagrać na prawdziwym telefonie, zwłaszcza rysowanie palcem i pisanie na klawiaturze ekranowej,
-- posłuchać muzyki i efektów na prawdziwych głośnikach.
+- posłuchać gry na prawdziwym iPhonie, z telefonem wyciszonym i niewyciszonym (silnik Safari w testach na Windows nie ma dźwięku, więc sprawdzono tylko odtworzone reguły).
 
 **Możliwe następne kroki (nic nie zaczęte):** przycisk „Wyślij znajomym” i link na pamiątce (gdy będzie własny adres), wersja angielska („Kid Alone RPG”), własne powody i bandyci zapisywani na stałe.

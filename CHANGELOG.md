@@ -1,6 +1,15 @@
 # Historia zmian
 
-## 1.1.0 — 25.12.2026 (na publicznej stronie od 25.12.2026)
+## 1.1.1 — 25.12.2026 (na publicznej stronie od 25.12.2026)
+Po zgłoszeniu właściciela z iPhone'a: „Nie mam dźwięku w artefakcie”. Zasady, teksty i silnik bez zmian.
+- iPhone i iPad: wyciszony telefon uciszał całą grę, bo system traktuje dźwięk liczony przez stronę jak dzwonek → gra brzmi jak film, także przy wyciszonym telefonie. Kto wyłączy muzykę w Menu, temu gra nie przerywa własnej muzyki ani podcastu.
+- Gdy strona sama się odświeżyła w trakcie partii, muzyka nie wracała mimo klikania → wraca po pierwszym dotknięciu.
+- Dźwięk mógł nie ruszyć po rozmowie telefonicznej albo zablokowaniu ekranu → gra próbuje przy każdym dotknięciu, a gdy nic nie pomaga, stawia go od nowa.
+- Muzyka była za cicha (od −22 do −32 LUFS, zwykły film ma ok. −14), a melodia z bitwy zbyt niska dla głośnika telefonu → wszystkie utwory mają zbliżoną głośność (od −19 do −22 LUFS), melodia z bitwy gra też oktawę wyżej, a ogranicznik pilnuje, żeby nic nie trzeszczało.
+- Menu podpowiada, co zrobić, gdy nic nie słychać, i pokazuje pełny numer wersji.
+- Nowy stały test `testy/dzwiek.mjs`: mierzy sygnał w zamkniętej ramce, z blokadą autoodtwarzania i z regułami iPhone'a.
+
+## 1.1.0 — 25.12.2026 (na publicznej stronie 25.12.2026, do wersji 1.1.1)
 Po uwagach autora („jak wszystko robi za ciebie, gra skróciła się do 10 minut”), za zgodą właściciela. Zasady i silnik bez zmian.
 - Portret: był od razu narysowany → pusta ramka, „Narysuj za mnie” na prośbę.
 - Pułapki: trzy gotowe pomysły i „Rysuję własną” na końcu → najpierw kartka na rysunek i nazwę, gotowce pod „Podpowiedz”. Rysunek pułapki widać duży, gdy wchodzą w nią bandyci.
