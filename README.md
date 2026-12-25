@@ -2,7 +2,7 @@
 
 Cyfrowa wersja papierowej gry. Autor zasad, rysunków i tekstów z tabel podpisuje się **jaszkin**. Całą partię, od poranka do finału, rozgrywa się na telefonie albo komputerze, bez instrukcji i bez internetu.
 
-**Zagraj:** [strona z najnowszą wersją](https://claude.ai/artifact/6Uy8hLdfeo9nbrgmnkhgSz)
+**Zagraj:** https://keymaker2005.github.io/gra-sam-w-domu/ (ta sama gra jest też [na claude.ai](https://claude.ai/artifact/6Uy8hLdfeo9nbrgmnkhgSz))
 
 **Bez internetu:** na komputerze kliknij „plik” w tabeli, pobierz go strzałką w dół i otwórz dwuklikiem.
 
@@ -27,6 +27,7 @@ Numer wersji prowadzi do jej kodu. Pełna lista zmian: [CHANGELOG.md](CHANGELOG.
 - **25.12.2026, 3:50, wersja 1.1.0.** Odpowiedź na te uwagi: komputer pilnuje zasad, wymyśla gracz. Zasady i teksty autora bez zmian.
 - **12:12, wersja 1.1.1.** Na iPhonie gry nie było słychać. Dźwięk poprawiony i potwierdzony na telefonie.
 - **Po południu, autor po otwarciu gry:** „A jakie zmiany? Bo na pierwszy rzut oka nie widze roznicy”. Ekran tytułowy i wstęp są takie same jak wcześniej, różnice zaczynają się od portretu. Dla autora powstał obrazek poniżej.
+- **19:43, strona na GitHubie.** Ta sama wersja 1.1.1 dostała prosty adres, bez ramki claude.ai.
 
 Co dalej i na co czekamy: [STAN.md](STAN.md).
 
@@ -47,4 +48,4 @@ Co się zmieniło od 1.0.2 do 1.1.1:
 
 Historię zapisów odtworzono 25.12.2026 z zachowanych kopii; daty to godziny publikacji i plików. Kod każdej wersji daje tę samą grę co wydany plik (w 1.1.0 różnią się tylko komentarze w kodzie).
 
-Repozytorium jest prywatne. Jest w nim oryginalny PDF autora, więc zanim dostęp dostanie ktoś jeszcze, potrzebna jest zgoda autora.
+Repozytorium jest prywatne. Jest w nim oryginalny PDF autora, więc zanim dostęp dostanie ktoś jeszcze, potrzebna jest zgoda autora. Darmowe konto na GitHubie nie robi stron z prywatnych repozytoriów, dlatego strona ma osobne, publiczne: [gra-sam-w-domu](https://github.com/keymaker2005/gra-sam-w-domu), z samą grą.
