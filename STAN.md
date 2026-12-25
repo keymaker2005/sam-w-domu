@@ -5,10 +5,10 @@
 **Dlaczego różnicy nie widać od razu:** ekran tytułowy i wstęp są w 1.0.2 i 1.1.1 identyczne co do piksela; pierwsza różnica to portret, po „Zagraj” i „No to zaczynamy”. „Gram dalej” ze starej partii ją omija. Link otwiera się bez logowania i sam przechodzi na nowsze wersje (był publiczny już przy 1.0.0, a obcy widzi podpis z 1.0.2); numeru wersji z zewnątrz nie dało się odczytać.
 
 **Gdzie leży gra**
-- strona na GitHubie (1.1.1): https://keymaker2005.github.io/gra-sam-w-domu/ (od 25.12.2026, 19:43, na prośbę właściciela; publiczna). Plik gry leży w osobnym, publicznym repozytorium https://github.com/keymaker2005/gra-sam-w-domu, bo darmowe konto nie robi stron z prywatnych, a w prywatnym jest PDF autora,
+- strona na GitHubie (1.1.1): https://keymaker2005.github.io/gra-sam-w-domu/ (od 25.12.2026, 19:43, na prośbę właściciela; publiczna). Plik gry leży w osobnym repozytorium https://github.com/keymaker2005/gra-sam-w-domu, bo repozytorium projektu było wtedy prywatne, a darmowe konto nie robi stron z prywatnych,
 - strona na claude.ai (1.1.1): https://claude.ai/artifact/6Uy8hLdfeo9nbrgmnkhgSz (publiczna od 24.12.2026: otworzy ją każdy, kto ma link),
 - plik `wydania/SAM w DOMu 1.1.1.html`: to samo co strona, działa bez internetu; obok leżą wszystkie starsze wersje,
-- kod i historia: prywatne repozytorium https://github.com/keymaker2005/sam-w-domu (od 25.12.2026, na prośbę właściciela), na Windows `Code\sam-w-domu`.
+- kod i historia: repozytorium https://github.com/keymaker2005/sam-w-domu (od 25.12.2026, na prośbę właściciela; publiczne, decyzja właściciela z 25.12.2026), na Windows `Code\sam-w-domu`.
 
 **Jak zmienić strony:** każda zmiana za osobną zgodą właściciela, zawsze obie (kroki w `CLAUDE.md`, „Nowa wersja”); zapis na claude.ai wymaga podania, że strona jest publiczna. Partia zaczęta w 1.0.2 gra się dalej w 1.1, ale nie przechodzi z jednej strony na drugą.
 
@@ -20,7 +20,7 @@
 1. Co poprawić najpierw?
 2. Dopisane żarty i gotowe pułapki: zostawić, schować pod „Podpowiedz” czy wyrzucić? Co nie zmieściło się na papierze?
 3. Czy na policję można rzucać, gdy na drodze nie ma już pułapek, mimo niezużytych akcji (dziś doprecyzowanie 9)? Czy wynik może być „mniejszy lub równy” liczbie Guzów?
-4. Czy gra ma mieć własny adres w internecie, z PDF-em do druku obok? (Adres już jest: strona na GitHubie. PDF-a na niej nie ma.)
+4. Czy gra ma mieć własny adres w internecie, z PDF-em do druku obok? (Adres już jest: strona na GitHubie. PDF-a na niej nie ma, leży w repozytorium projektu.)
 5. Starsze: pułapka w pokoju z kryjówką działa, zanim bandyci znajdą dziecko (doprecyzowanie 5).
 
 **Pomiary do rozmowy o zasadach** (symulacja na kopii silnika, cztery style gry)

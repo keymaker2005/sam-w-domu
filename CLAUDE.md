@@ -9,7 +9,7 @@ Cyfrowa adaptacja papierowej gry przyjaciela właściciela. Najpierw przeczytaj 
 - Czerwony kolor na planie = bandyci. Niebieski i zielony = bohater.
 - Teksty bez rodzaju gracza (czas teraźniejszy, 2. osoba). Imiona tylko w mianowniku.
 - Gra nie łączy się z siecią i musi działać z dysku. Żadnych bibliotek z zewnątrz.
-- Commit i udostępnianie komukolwiek tylko za zgodą właściciela.
+- Commit i udostępnianie komukolwiek tylko za zgodą właściciela. Repozytorium jest publiczne: nie wpisuj tu danych prywatnych, a autorem zapisu jest `keymaker2005 <235350348+keymaker2005@users.noreply.github.com>`, nigdy prawdziwy e-mail.
 
 ## Komendy (w tym folderze)
 | Komenda | Co robi |
@@ -28,7 +28,7 @@ Cyfrowa adaptacja papierowej gry przyjaciela właściciela. Najpierw przeczytaj 
 3. Za zgodą właściciela: commit „Wersja X.Y.Z: …”, znacznik `git tag -a vX.Y.Z -m "…"`, `git push --follow-tags`.
 4. Podmiana publicznych stron to osobna zgoda. Są dwie (adresy w `STAN.md`) i mają pokazywać tę samą wersję:
    - claude.ai: nowa wersja artefaktu; jej identyfikator wpisz w `STAN.md` („Jak cofnąć”).
-   - GitHub: sklonuj `keymaker2005/gra-sam-w-domu` do folderu tymczasowego, podmień `index.html` na plik z `wydania/`, zapisz i wypchnij na `main`. To repo jest publiczne, więc autorem zapisu jest `keymaker2005 <235350348+keymaker2005@users.noreply.github.com>`, nigdy prawdziwy e-mail. Po 1–2 minutach porównaj sumę sha256 strony z wydanym plikiem.
+   - GitHub: sklonuj `keymaker2005/gra-sam-w-domu` do folderu tymczasowego, podmień `index.html` na plik z `wydania/`, zapisz i wypchnij na `main` (autor zapisu jak w „Zasady pracy”). Po 1–2 minutach porównaj sumę sha256 strony z wydanym plikiem.
    - Datę i godzinę wpisz w `README.md` i `CHANGELOG.md`.
 
 ## Gdzie co jest

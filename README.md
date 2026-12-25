@@ -48,4 +48,4 @@ Co się zmieniło od 1.0.2 do 1.1.1:
 
 Historię zapisów odtworzono 25.12.2026 z zachowanych kopii; daty to godziny publikacji i plików. Kod każdej wersji daje tę samą grę co wydany plik (w 1.1.0 różnią się tylko komentarze w kodzie).
 
-Repozytorium jest prywatne. Jest w nim oryginalny PDF autora, więc zanim dostęp dostanie ktoś jeszcze, potrzebna jest zgoda autora. Darmowe konto na GitHubie nie robi stron z prywatnych repozytoriów, dlatego strona ma osobne, publiczne: [gra-sam-w-domu](https://github.com/keymaker2005/gra-sam-w-domu), z samą grą.
+Strona, na której się gra, ma osobne repozytorium: [gra-sam-w-domu](https://github.com/keymaker2005/gra-sam-w-domu).
