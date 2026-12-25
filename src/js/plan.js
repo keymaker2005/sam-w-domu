@@ -3,17 +3,19 @@ import * as K from "./kredka.js";
 import { POKOJE, WEJSCIA, SCHODY, pietro, zalana } from "./silnik.js";
 import { POKOJE_T, NAZWY_PIETER, PULAPKI } from "./tresc.js";
 import { R_PULAPKI, zielona } from "./rysunki.js";
-import { napis } from "./litery.js";
+import { napis, szerNapisu } from "./litery.js";
 import { img, obraz, ATLAS } from "./zasoby.js";
 
 // Kondygnacje od góry domu. vb = [x, y, szer, wys] wycinka strony; podpis = miejsce na nazwę piętra.
 export const UKLAD = [
-  { id: "poddasze", vb: [30, 2632, 1710, 420], g: "planPoddasze", podpis: [205, 2850] },
+  { id: "poddasze", vb: [30, 2478, 1710, 574], g: "planPoddasze", podpis: [205, 2850] },
   { id: "pietro", vb: [30, 1872, 1710, 500], g: "planPietro", podpis: [400, 2292] },
   { id: "parter", vb: [30, 822, 1710, 978], g: "planParter", podpis: [640, 965] },
   { id: "piwnica", vb: [30, 82, 1710, 640], g: "planPiwnica", podpis: [385, 470] },
 ];
-const VB = Object.fromEntries(UKLAD.map((u) => [u.id, u.vb]));
+export const WYSOKOSC = UKLAD.reduce((s, u) => s + u.vb[3], 0); // suma kondygnacji, przy szerokości 1710
+// Droga ucieczki ze strony 5: okno stryszku, lina i domek na drzewie (oryginalny rysunek autora, pomniejszony, bo obok domu brak miejsca).
+const DOMEK = [1596, 2484, 138], LINA = ["k 7 M1592 2686 C1500 2664 1478 2590 1534 2566 Q1562 2556 1600 2562", "k 7 M1580 2544 L1602 2562 L1582 2580"], LINA_NAPIS = { x: 1400, y: 2604, h: 42, kolor: "k", g: 7 };
 
 // r: prostokąt pokoju, nr: środek numeru, c/s: ikona pułapki i jej rozmiar, e/w: napis i jego szerokość, b: bandyci, k: kryjówka
 export const GEO = {
@@ -75,7 +77,7 @@ export function planDomu({ onPokoj = () => {}, onWejscie = () => {}, onInfo = ()
     const [vx, vy, vw, vh] = u.vb, b = document.createElement("section"); b.className = "pietro pietro-" + u.id; b.style.aspectRatio = `${vw} / ${vh}`; b.setAttribute("aria-label", NAZWY_PIETER[u.id]);
     const poz = (e, x, y, w, h) => { e.style.left = ((x - vx) / vw) * 100 + "%"; e.style.top = ((y - vy) / vh) * 100 + "%"; if (w) e.style.width = (w / vw) * 100 + "%"; if (h) e.style.height = (h / vh) * 100 + "%"; return e; };
     const grafika = (n, klasa) => { const a = ATLAS[n]; return poz(img(n, klasa), a.x, a.y, a.pw, a.ph); };
-    b.append(grafika(u.g, "mury"));
+    b.append(grafika(u.g, "mury")); if (u.id === "poddasze") { const a = ATLAS.domekNaDrzewie, [x, y, w] = DOMEK; b.append(poz(img("domekNaDrzewie", "ozdoba"), x, y, w, (w * a.ph) / a.pw)); }
     const t = document.createElement("h3"); t.textContent = NAZWY_PIETER[u.id]; b.append(poz(t, ...u.podpis));
     const spod = document.createElement("canvas"); spod.className = "warstwa"; const wierzch = document.createElement("canvas"); wierzch.className = "warstwa"; b.append(spod);
     const o = (P[u.id] = { b, vb: u.vb, spod, wierzch, poz, pokoje: {}, wejscia: {} });
@@ -101,9 +103,16 @@ export function planDomu({ onPokoj = () => {}, onWejscie = () => {}, onInfo = ()
     const ikona = (t.szybka ? zielona(op) : op).map((l) => l.replace(/^(\w#?) ([\d.]+)/, (_, c, gr) => `${c} ${Math.max(4.4, gr * s * 1.15).toFixed(1)}`).replace(/([MLHVQCOZ])([^A-Z]*)/g, (_, c, reszta) => { const v = reszta.trim().split(/[\s,]+/).filter(Boolean).map(Number); return c + v.map((n, i) => (c === "H" ? cx + (n - 50) * s : c === "V" ? cy + (n - 50) * s : c === "O" ? (i % 4 === 0 ? cx + (n - 50) * s : i % 4 === 1 ? cy + (n - 50) * s : n * s) : i % 2 ? cy + (n - 50) * s : cx + (n - 50) * s).toFixed(1)).join(" "); }));
     // "kolor# grubość kąt odstęp": odstęp też w skali
     const popr = ikona.map((l) => l.replace(/^(\w#) ([\d.]+) (-?[\d.]+) ([\d.]+)/, (_, c, gr, k, od) => `${c} ${gr} ${k} ${(od * s).toFixed(1)}`));
-    const opisE = napis(t.etykieta, { x: g.e[0], y: g.e[1], h: g.t ? Math.min(44, g.s * 0.42) : 44, maxW: g.w, kolor: kol, g: 7 });
+    const opisE = etykieta(t.etykieta, g, kol);
     const ptaszki = Array.from({ length: t.sila }, (_, i) => { const [tx, y, od, wy] = g.t ?? [cx + g.s * 0.6, cy - g.s * 0.36, 24, 46], x = tx + (g.t ? (i - (t.sila - 1) / 2) * od : i * od); return `${kol} ${wy > 40 ? 9 : 8} M${x} ${y} L${x - 5} ${y + wy}`; });
     return [...popr, ...opisE, ...ptaszki];
+  }
+
+  // Napis pod pułapką. Gdy w jednej linii byłby za drobny, dzieli się na dwie.
+  function etykieta(txt, g, kolor) {
+    const h = g.t ? Math.min(44, g.s * 0.42) : 44, W = g.w * 0.93, wys = (l) => Math.min(h, (W * 14) / Math.max(1, ...l.map(szerNapisu))), sl = txt.trim().split(/\s+/), pol = sl.slice(1).map((_, i) => [sl.slice(0, i + 1).join(" "), sl.slice(i + 1).join(" ")]).sort((a, b) => wys(b) - wys(a))[0];
+    if (!pol || wys([txt]) > h * 0.62) return napis(txt, { x: g.e[0], y: g.e[1], h, maxW: W, kolor, g: 7 });
+    const w = Math.min(wys(pol), h * 0.78), y = g.e[1] - (g.t ? 0 : 8); return pol.flatMap((l, i) => napis(l, { x: g.e[0], y: y + (i ? 0.62 : -0.62) * w, h: w, maxW: W, kolor, g: 6 }));
   }
 
   function naPlotnie(c) { const x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); return x; }
@@ -113,6 +122,7 @@ export function planDomu({ onPokoj = () => {}, onWejscie = () => {}, onInfo = ()
   async function odswiez(s = stan) {
     stan = s; if (!stan || !rozmiar()) return; const ta = ++gen; const D = dpr();
     for (const o of Object.values(P)) for (const c of [o.spod, o.wierzch]) naPlotnie(c).clearRect(0, 0, c.width, c.height);
+    K.naloz(naPlotnie(P.poddasze.spod), wSkali(P.poddasze, [...LINA, ...napis("LINA", LINA_NAPIS)], 7), { dpr: D });
     if (zalana(s)) zalej(1);
     for (const id of s.odwiedzone) znaczCzerwonym(id, 1);
     if (s.bandyci.typ === "brudni") for (const id of s.odwiedzone) balagan(id);
@@ -134,7 +144,7 @@ export function planDomu({ onPokoj = () => {}, onWejscie = () => {}, onInfo = ()
   function swiatlo() { if (!gdzieBandyci || !el.classList.contains("ciemno")) return; const o = P[gdzieBandyci.p], x = ((gdzieBandyci.x - o.vb[0]) / o.vb[2]) * o.b.clientWidth + o.b.offsetLeft, y = ((gdzieBandyci.y - o.vb[1]) / o.vb[3]) * o.b.clientHeight + o.b.offsetTop; ciemno.style.setProperty("--x", x + "px"); ciemno.style.setProperty("--y", y + "px"); }
 
   function animuj(o, warstwa, opis, ziarno, ms, gr) { const kr = wSkali(o, opis, ziarno, gr), c = o[warstwa], x = naPlotnie(c), D = dpr(); if (ms <= 0) { K.naloz(x, kr, { dpr: D }); return Promise.resolve(); } const tlo = document.createElement("canvas"); tlo.width = c.width; tlo.height = c.height; tlo.getContext("2d").drawImage(c, 0, 0); const dl = K.dlugosc(kr), t0 = performance.now(); return new Promise((ok) => { const f = (t) => { const p = Math.min(1, (t - t0) / ms); if (c.width === tlo.width) { x.clearRect(0, 0, c.width, c.height); x.drawImage(tlo, 0, 0); K.naloz(x, kr, { dpr: D, postep: p, dl }); } p < 1 && el.isConnected ? requestAnimationFrame(f) : ok(); }; requestAnimationFrame(f); }); }
-  function znaczCzerwonym(id, natychmiast, ms = 420) { const [a, b, c, d] = GEO[id].r, o = P[pietro(id)], m = 16; return animuj(o, "spod", [`c# 7 ${-42 + (K.hasz(id) % 12)} 40 M${a + m} ${b + m} L${c - m} ${b + m} L${c - m} ${d - m} L${a + m} ${d - m} Z`], K.hasz(id) % 91, natychmiast ? 0 : ms, 0.8); }
+  function znaczCzerwonym(id, natychmiast, ms = 420) { const [a, b, c, d] = GEO[id].r, o = P[pietro(id)], m = 16; const zPulapka = !!stan?.pulapki[id]; return animuj(o, "spod", [`c# ${zPulapka ? 6 : 7} ${-42 + (K.hasz(id) % 12)} ${zPulapka ? 66 : 40} M${a + m} ${b + m} L${c - m} ${b + m} L${c - m} ${d - m} L${a + m} ${d - m} Z`], K.hasz(id) % 91, natychmiast ? 0 : ms, 0.8); }
   function znakPoPulapce(id, co, natychmiast) {
     const [x, y] = GEO[id].c, r = GEO[id].s * 0.52, o = P[pietro(id)];
     if (co === "zadzialala") return obraz("wybuch").then((im) => { const c = naPlotnie(o.wierzch), s = skala() * dpr(), w = GEO[id].s * 0.72 * s; c.drawImage(im, (x + r * 0.5 - o.vb[0]) * s - w / 2, (y - r * 0.55 - o.vb[1]) * s - w / 2, w, w * 0.88); });
@@ -165,11 +175,11 @@ export function planDomu({ onPokoj = () => {}, onWejscie = () => {}, onInfo = ()
   const ro = new ResizeObserver(() => { if (Math.round(el.clientWidth) !== szer) odswiez().then(() => gdzieBandyci && pokazPietro(gdzieBandyci.p, false)); }); ro.observe(el);
   return {
     el, odswiez, idz, pokazPietro, odznacz, ustawPionki, pokazPrzynete, zalej, balagan,
-    wybierz: (idy) => { wybor = idy; odznacz(); }, wybierzWejscia: (l) => { wyborWejsc = l; odznacz(); },
+    wybierz: (idy, droga = false) => { wybor = idy; el.classList.toggle("droga", droga); odznacz(); }, wybierzWejscia: (l) => { wyborWejsc = l; odznacz(); },
     zaznaczWejscia: (l) => { for (const o of Object.values(P)) for (const [k, e] of Object.entries(o.wejscia)) e.classList.toggle("wybrane", l.includes(k)); },
     zaznaczPokoj: (id) => { for (const o of Object.values(P)) for (const [k, q] of Object.entries(o.pokoje)) q.k.classList.toggle("wybrany", k === id); },
     dorysujPulapke: (id, t, ms) => { const o = P[pietro(id)]; o.pokoje[id].nz.hidden = true; return animuj(o, "spod", kreskiPulapki(id, t), K.hasz(id) % 97, ms); },
-    znaczCzerwonym: (id, ms) => znaczCzerwonym(id, false, ms), znakPoPulapce: (id, co) => znakPoPulapce(id, co, false), deski: (l) => deski(l, false),
+    znaczCzerwonym: (id, ms) => znaczCzerwonym(id, false, ms).then(() => { const t = stan?.pulapki[id], o = P[pietro(id)]; if (t && el.isConnected) K.naloz(naPlotnie(o.spod), wSkali(o, kreskiPulapki(id, t), K.hasz(id) % 97), { dpr: dpr() }); }), znakPoPulapce: (id, co) => znakPoPulapce(id, co, false), deski: (l) => deski(l, false),
     trzes: () => { band.classList.remove("auc"); void band.offsetWidth; band.classList.add("auc"); }, pozycjaBandytow: () => band.getBoundingClientRect(), pozycjaPokoju: (id) => P[pietro(id)].pokoje[id].k.getBoundingClientRect(),
     zniszcz: () => ro.disconnect(), SCHODY,
   };

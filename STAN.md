@@ -1,30 +1,35 @@
 # Stan — 25.12.2026
 
-**Gdzie jesteśmy:** autor papierowej gry (podpisuje się „jaszkin”) zagrał w wersję 1.0.2 i przysłał uwagi. Właściciel zapytał o propozycję; decyzji o zmianach jeszcze nie ma i nic w grze nie zmieniono.
+**Gdzie jesteśmy:** wersja 1.1.0 jest na publicznej stronie od 25.12.2026 (właściciel: „Tak” na podmianę). Powstała po uwagach autora papierowej gry (podpisuje się „jaszkin”). Czekamy na jego odpowiedzi i wrażenia.
 
 **Gdzie leży gra**
-- plik `../SAM w DOMu.html`: działa bez internetu, dwuklik na komputerze, można go wysłać,
-- strona: https://claude.ai/artifact/6Uy8hLdfeo9nbrgmnkhgSz (publiczna od 24.12.2026: otworzy ją każdy, kto ma link).
+- strona (1.1.0): https://claude.ai/artifact/6Uy8hLdfeo9nbrgmnkhgSz (publiczna od 24.12.2026: otworzy ją każdy, kto ma link),
+- plik `../SAM w DOMu 1.1.html`: to samo co strona, działa bez internetu (kopia w `wydania/`),
+- plik `../SAM w DOMu.html`: poprzednia wersja 1.0.2.
 
-**Jak cofnąć wersję:** na stronie z historii wersji; w pliku przez podmianę na egzemplarz z `wydania/` (1.0.2 różni się od 1.0.1 tylko czytelnym „jaszkin” na ekranie tytułowym; w 1.0.0 podpis jest błędny, więc jej nie rozsyłaj).
+**Jak zmienić stronę:** każda zmiana za osobną zgodą właściciela; zapis wymaga podania, że strona jest publiczna. Partia zaczęta w 1.0.2 gra się dalej w 1.1.
 
-**Sprawdzone 24.12.2026:** 78 testów zasad, 6000 partii automatu na samych zasadach, 12 dawnych usterek, wznawianie z 9 faz, kilkadziesiąt pełnych partii automatu w przeglądarce (telefon, mały telefon, tablet, komputer), dwie rundy testów świeżym okiem (7 testerów AI), silniki Chrome, Safari i Firefox. Teksty autora porównane z warstwą tekstową PDF-a.
+**Jak cofnąć:** na stronie z historii wersji (1.0.2 to `1798139748-2aed`, 1.1.0 to `1798167018-5baf`); egzemplarze wszystkich wersji są w `wydania/`, źródła 1.0.2 w `wydania/zrodla-1.0.2.tar.gz`. W 1.0.0 podpis jest błędny, więc jej nie rozsyłaj.
 
-**Uwagi autora (25.12.2026):** świetne jak na MVP, „sporo do poprawienia” (listy jeszcze nie podał); jako artefakt mało praktyczne do udostępniania; „jak wszystko robi za ciebie”, gra skróciła się z 40–45 minut do 10; sporo dopisanych treści; boi się zmian zasad, bo wygrana ma być celowo łatwa. Właściciel: „kwestia dobrego gameplay loopu i zmiany wagi akcji”.
+**Uwagi autora do 1.0.2:** świetne jak na MVP, „sporo do poprawienia” (listy jeszcze nie podał); jako artefakt mało praktyczne do udostępniania; „jak wszystko robi za ciebie”, gra skróciła się z 40–45 minut do 10; sporo dopisanych treści; boi się zmian zasad, bo wygrana ma być celowo łatwa. Właściciel: „kwestia dobrego gameplay loopu i zmiany wagi akcji”.
 
-**Pomiary po tych uwagach** (symulacja na kopii silnika, cztery style gry)
-- Teksty: 80% słów dopisało AI. Na pamiątce z partii autora sam wpisał tylko imię.
-- Bitwa: 73% kliknięć to „Rzuć”, „Czekam” albo „Przerzucam”. Cała partia to ok. 85 kliknięć i 2 minuty samych animacji.
+**Czeka na autora (pytania przekazuje właściciel)**
+1. Co poprawić najpierw?
+2. Dopisane żarty i gotowe pułapki: zostawić, schować pod „Podpowiedz” czy wyrzucić? Co nie zmieściło się na papierze?
+3. Czy na policję można rzucać, gdy na drodze nie ma już pułapek, mimo niezużytych akcji (dziś doprecyzowanie 9)? Czy wynik może być „mniejszy lub równy” liczbie Guzów?
+4. Czy gra ma mieć własny adres w internecie, z PDF-em do druku obok?
+5. Starsze: pułapka w pokoju z kryjówką działa, zanim bandyci znajdą dziecko (doprecyzowanie 5).
+
+**Pomiary do rozmowy o zasadach** (symulacja na kopii silnika, cztery style gry)
 - Piąta godzina przygotowań dodaje do szansy wygranej: kolejna pułapka 7–14 punktów, miły czas z 2 przedmiotami 7–14, wzmocnienie 3–6, szukanie ok. 2, barykady ok. 1.
-- Wygrane: najlepszy plan (5 pułapek i miły czas) 60–73% przy rozsądnej grze, plan autora 44–54%, każda akcja po razie 10–34%. Kto chowa się na poddaszu i tylko czeka, praktycznie nie wygrywa, bo niezużyte akcje blokują rzut na policję (doprecyzowanie 9 w `KANON.md`).
-- Rzut na policję „mniejszy lub równy” liczbie Guzów zamiast „mniejszy”: +9 do +16 punktów przy rozsądnej grze.
+- Wygrane: najlepszy plan (5 pułapek i miły czas) 60–73% przy rozsądnej grze, plan autora 44–54%, każda akcja po razie 10–34%. Kto chowa się na poddaszu i tylko czeka, praktycznie nie wygrywa.
+- Rzut na policję „mniejszy lub równy” zamiast „mniejszy”: +9 do +16 punktów przy rozsądnej grze.
+- Partia „w pośpiechu” to w 1.1 ok. 80 kliknięć, tyle co w 1.0.2. Ile trwa partia z własnymi pomysłami, pokaże pole „Czas partii” w finale.
 
-**Znane usterki:** salami na rysunku „pizzy z samym serem”; na planie brakuje liny i domku na drzewie ze strony 5 PDF-a; policjant mówi „ani jednego porządnego guza” także przy jednym Guzie; przy sile 3 gra każe rzucać, choć pudło jest niemożliwe; kafle akcji w bitwie nie mówią, co robią; „Wzmocnij pułapkę” na ekranie gry zgubiło słowo „pasujący”.
+**Sprawdzone na pliku 1.1.0:** 78 testów zasad (silnik i teksty autora identyczne z 1.0.2), 12 dawnych usterek, 35 sprawdzeń nowego sposobu gry, wznawianie z 9 faz, 10 pełnych partii automatu (telefon, mały telefon, tablet, komputer), cała partia w silnikach Safari i Firefox, dwie rundy testów świeżym okiem (5 testerów AI), gra w zamkniętej ramce bez pamięci przeglądarki. Strona po podmianie jest co do bajtu zgodna z plikiem.
 
 **Czeka na człowieka**
-- posłuchać muzyki i efektów na prawdziwych głośnikach (sprawdzone tylko pomiarem: nic nie przesterowuje),
-- zagrać na prawdziwym telefonie (sprawdzone w silnikach Chrome, Safari i Firefox na komputerze),
-- ocenić żarty i teksty narracji,
-- jedna interpretacja zasad do potwierdzenia u autora: pułapka w pokoju z kryjówką działa, zanim bandyci znajdą dziecko, więc szósty Guz może uratować partię (doprecyzowanie 5 w `KANON.md`).
+- zagrać na prawdziwym telefonie, zwłaszcza rysowanie palcem i pisanie na klawiaturze ekranowej,
+- posłuchać muzyki i efektów na prawdziwych głośnikach.
 
-**Możliwe następne kroki (nic nie zaczęte):** wersja angielska („Kid Alone RPG"), własne powody i bandyci zapisywani na stałe.
+**Możliwe następne kroki (nic nie zaczęte):** przycisk „Wyślij znajomym” i link na pamiątce (gdy będzie własny adres), wersja angielska („Kid Alone RPG”), własne powody i bandyci zapisywani na stałe.

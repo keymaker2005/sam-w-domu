@@ -4,6 +4,7 @@ Cyfrowa adaptacja papierowej gry przyjaciela właściciela. Najpierw przeczytaj 
 
 ## Zasady pracy
 - Zasady gry i teksty z tabel należą do autora: nie zmieniaj ich bez słowa właściciela. Nowe doprecyzowanie = wpis w `KANON.md` **i** w `src/js/zasady.js` (gracz ma je widzieć).
+- Najpierw pomysł gracza, gotowiec dopiero na prośbę (`KANON.md`, punkt 0). Nowych żartów nie dopisuj bez autora.
 - Najpierw oryginalny rysunek z PDF-a (`src/grafika/`), dopiero potem nowy, i tylko kreską z `kredka.js`.
 - Czerwony kolor na planie = bandyci. Niebieski i zielony = bohater.
 - Teksty bez rodzaju gracza (czas teraźniejszy, 2. osoba). Imiona tylko w mianowniku.
@@ -14,11 +15,11 @@ Cyfrowa adaptacja papierowej gry przyjaciela właściciela. Najpierw przeczytaj 
 | Komenda | Co robi |
 |---|---|
 | `npm install` | raz, po skopiowaniu folderu |
-| `npm run build` | składa wszystko w `../SAM w DOMu.html` (ok. 1 s) |
+| `npm run build` | składa wszystko w jeden plik obok folderu projektu (ok. 1 s); nazwa pliku w `package.json`, pole `config.plik`: teraz `SAM w DOMu 1.1.html`, żeby nie ruszać wersji 1.0.2 |
 | `npm test` | zasady: testy z PDF-a i 6000 partii automatu |
 | `npm run symulacja` | trudność gry (odsetek wygranych) |
 | `npm run partie` | automat przechodzi 4 pełne partie w przeglądarce |
-| `npm run ekrany` | wznawianie z każdej fazy i dawne usterki (po `build`) |
+| `npm run ekrany` | wznawianie z każdej fazy, dawne usterki i „najpierw pomysł gracza” (po `build`); szybciej w częściach, np. `node testy/usterki.mjs "" 1/3`, ale nie więcej niż 6 przeglądarek naraz |
 | `npm run grafika` | wycina rysunki od nowa ze `zrodla/` |
 
 ## Gdzie co jest

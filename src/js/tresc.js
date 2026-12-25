@@ -231,22 +231,26 @@ export const LINIE = {
   policja: ["Syreny! Coraz bliżej. Niebieskie światło tańczy po suficie."],
   zaPozno: ["Nasłuchujesz syren. Cisza. Słychać tylko worek ciągnięty po podłodze."],
   brakSzans: ["Policjant w telefonie wzdycha: „Dwóch bandytów i ani jednego porządnego guza?”. Nikt nie przyjedzie."],
+  jedenGuz: ["Policjant w telefonie wzdycha: „Dwóch bandytów i tylko jeden guz?”. Nikt nie przyjedzie."],
+  // gdy gracz sam opisał, co robi, gra nie dokłada swojej wersji
+  swojeTak: "Udało się!", swojeNie: "Nie wyszło.",
   nicNieZostalo: "Nie ma już pułapek na ich drodze, a tobie skończyły się akcje. Teraz wszystko zależy od policji.",
   domSprawdzony: "Bandyci stoją pod samym dachem i nie mają już dokąd iść. Pora zadzwonić po policję.",
 };
 
 export const OPIS_AKCJI = {
-  szybka: { n: "Szybka pułapka", o: "Rysujesz na planie domu improwizowaną pułapkę w nieodwiedzonym pomieszczeniu i ukradkiem wycofujesz się do kryjówki.", s: "k6: 1-3 siła 1, 4-6 siła 2" },
-  przedmiot: { n: "Użycie przedmiotu", o: "Jeśli zostało ci coś z przygotowań, teraz jest pora aby tego użyć.", s: "twoja k6 równa lub wyższa = Guz, inaczej +1 Wkurzenie" },
+  // k: krótko na przycisku
+  szybka: { n: "Szybka pułapka", k: "tam, gdzie jeszcze nie byli", o: "Rysujesz na planie domu improwizowaną pułapkę w nieodwiedzonym pomieszczeniu i ukradkiem wycofujesz się do kryjówki.", s: "k6: 1-3 siła 1, 4-6 siła 2" },
+  przedmiot: { n: "Użycie przedmiotu", k: "twoja kostka równa lub wyższa = Guz", o: "Jeśli zostało ci coś z przygotowań, teraz jest pora aby tego użyć.", s: "twoja k6 równa lub wyższa = Guz, inaczej +1 Wkurzenie" },
   csss: { n: "Ćśśś", o: "Zastygasz w bezruchu w swojej kryjówce - bandyci schodzą jedno piętro.", s: "piętro niżej i -1 Wkurzenie" },
-  przyneta: { n: "Przynęta", o: "Stawiasz na mapie znak „!!!”, który przyciąga włamywaczy do wybranego pokoju.", s: "biegną prosto tam" },
-  zmiana: { n: "Zmiana kryjówki", o: "Wybierz inne pomieszczenie w domu i po cichu się do niego przekradnij.", s: "nowe miejsce na planie" },
+  przyneta: { n: "Przynęta", k: "biegną tam, gdzie wskażesz", o: "Stawiasz na mapie znak „!!!”, który przyciąga włamywaczy do wybranego pokoju.", s: "biegną prosto tam" },
+  zmiana: { n: "Zmiana kryjówki", k: "przekradasz się gdzie indziej", o: "Wybierz inne pomieszczenie w domu i po cichu się do niego przekradnij.", s: "nowe miejsce na planie" },
 };
 export const OPIS_PRZYGOTOWAN = {
   zmontuj: { n: "Zmontuj pułapkę", s: "k6: 1-2 siła 1, 3-4 siła 2, 5-6 siła 3" },
   szukaj: { n: "Poszukaj zasobów", s: "k6: 1-2 nic, 3-4 przedmiot, 5-6 pułapka +1" },
-  wzmocnij: { n: "Wzmocnij pułapkę", s: "zużyj przedmiot, siła +1 (max. 3)" },
-  mily: { n: "Spędź miły, świąteczny czas", s: "raz: każdy zużyty przedmiot = 1 przerzut" },
+  wzmocnij: { n: "Wzmocnij pułapkę", s: "zużyj pasujący przedmiot, siła +1 (max. 3)" },
+  mily: { n: "Spędź miły, świąteczny czas", s: "raz: 1 przedmiot = 1 przerzut przy pułapce" },
   barykady: { n: "Barykady!", s: "2 razy: zablokuj 2 wejścia" },
 };
 

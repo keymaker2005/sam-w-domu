@@ -40,6 +40,7 @@ export const DOPRECYZOWANIA = [
   "Wynik 5-6 przy szukaniu zasobów przepada, jeśli nie ma pułapki do wzmocnienia.",
   "Powodziowi: cała piwnica odpada z gry. Srebrni: dopóki nie sprawdzą Kuchni i Saloniku, nie idą wyżej, a z piwnicy wychodzą bez rzutu.",
   "„Ustalić najlepszą fabularną opcję”: przy każdym ruchu bandytów można zamiast rzutu wskazać pokój, do którego idą.",
+  "Pułapka o sile 3 łapie przy każdym wyniku kostki (2 × 3 = 6), więc przy niej nie trzeba rzucać.",
 ];
 export function zasady() {
   const sek = Object.entries(ZASADY).map(([t, [g, cz]]) => h("section", {}, h("h3.naglowek", {}, h("span", {}, t), g ? img(g, "przy-naglowku") : null), cz.map(([n, l]) => [n && n !== "#" ? h("h4", {}, n) : null, l.length === 1 ? h("p", { html: l[0] }) : h(n === "#" ? "ol" : "ul", {}, l.map((x) => h("li", { html: x })))])));

@@ -45,6 +45,13 @@ export function pole(etykieta, wartosc, onZmiana, { podpowiedzi = null, max = 60
   return h("div.pole" + (wiele ? ".wiele" : ""), {}, h("label", { htmlFor: id }, etykieta), h("span.linia", {}, w, los));
 }
 
+// Miejsce na zdanie gracza („Opisz…” z zasad). Główny przycisk czeka na tekst; kto nie chce pisać, ma obok małe „pomiń opis”.
+export function opisz(etykieta, wartosc, { glowny, pomin, warunek = () => true, onZmiana = () => {}, ...o }) {
+  let t = (wartosc ?? "").trim(); const link = h("button.maly.pomin", { type: "button", onclick: () => { dzwiek("klik"); pomin(); } }, "pomiń opis");
+  const odswiez = () => { const mozna = warunek(); for (const g of [glowny].flat()) g.disabled = !mozna || !t; link.hidden = !!t || !mozna; };
+  const el = pole(etykieta, wartosc, (v) => { t = v.trim(); onZmiana(t); odswiez(); }, o); el.classList.add("pelne"); if (!o.wiele) el.querySelector("input").addEventListener("keydown", (e) => { const g = [glowny].flat()[0]; if (e.key === "Enter" && !g.disabled) { e.preventDefault(); g.click(); } }); odswiez(); return { el, link, odswiez, tekst: () => t };
+}
+
 // ── kostka ──
 export const losowa = (n) => { const a = new Uint32Array(1), lim = Math.floor(2 ** 32 / n) * n; do crypto.getRandomValues(a); while (a[0] >= lim); return a[0] % n; };
 export const k6 = () => { const z = globalThis.__KOSTKI__?.shift(); return z >= 1 && z <= 6 ? z : 1 + losowa(6); };
@@ -59,32 +66,32 @@ export function kostka({ roz = 92, kolor = "s", n = 5, etykieta = "Rzuć kostką
 export function pasekWynikow(opis, dobry) { return h("div.pasek", { role: "img", "aria-label": opis }, [1, 2, 3, 4, 5, 6].map((n) => h("span.wynik" + (dobry(n) === true ? ".tak" : dobry(n) === false ? ".nie" : ""), { "data-n": n }, String(n)))); }
 
 // ── okna ──
-export function okno(tytul, tresc, { szer = 640, kl = "", bezX = false, naZamkniecie = null } = {}) {
+export function okno(tytul, tresc, { szer = 640, kl = "", bezX = false, tloZamyka = true, naZamkniecie = null } = {}) {
   const poprz = document.activeElement; const karta = h("div.okno-karta", { role: "dialog", "aria-modal": "true", "aria-label": tytul, tabIndex: -1, styl: `max-width:${szer}px` }, h("div.okno-tasma", { "aria-hidden": "true" }), h("div.okno-srodek", { tabIndex: 0 }, tytul ? h("h2", {}, tytul) : null, tresc)); const tlo = h("div.okno", { class: kl }, karta);
   let zam; const obietnica = new Promise((ok) => { zam = (w) => { if (!tlo.isConnected) return; tlo.classList.add("znika"); document.removeEventListener("keydown", klaw, true); setTimeout(() => tlo.remove(), 160); poprz?.focus?.({ preventScroll: true }); naZamkniecie?.(w); ok(w); }; });
   const klaw = (e) => { if (e.key === "Escape" && !bezX) { e.stopPropagation(); zam(null); } if (e.key === "Tab") { const f = [...karta.querySelectorAll("button:not([disabled]),input,textarea,a[href]")].filter((x) => x.offsetParent); if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } };
-  if (!bezX) { karta.append(h("button.okno-x", { type: "button", "aria-label": "Zamknij", onclick: () => { dzwiek("klik"); zam(null); } }, ikona("iks", 26))); tlo.addEventListener("pointerdown", (e) => { if (e.target === tlo) zam(null); }); }
+  if (!bezX) { karta.append(h("button.okno-x", { type: "button", "aria-label": "Zamknij", onclick: () => { dzwiek("klik"); zam(null); } }, ikona("iks", 26))); tlo.addEventListener("pointerdown", (e) => { if (e.target === tlo && tloZamyka) zam(null); }); }
   document.addEventListener("keydown", klaw, true); document.getElementById("okna").append(tlo); ramka(karta, { kolor: "k", g: 3 }); dzwiek("strona"); karta.querySelector(".okno-srodek").focus({ preventScroll: true }); return { el: karta, zamknij: zam, koniec: obietnica };
 }
 
 // ── blok rysunkowy ──
 export const KREDKI = { k: "czarna", b: "brązowa", n: "niebieska", z: "zielona", y: "żółta", f: "fioletowa" };
-export function blok({ szer = 100, wys = 120, kredki = ["k", "b", "n", "z", "y", "f"], start = [], onZmiana = () => {}, maxPx = 300 } = {}) {
+export function blok({ szer = 100, wys = 120, kredki = ["k", "b", "n", "z", "y", "f"], start = [], onZmiana = () => {}, maxPx = 300, zacheta = "" } = {}) {
   let kreski = [...start], kolor = kredki[0] === "k" && kredki.length > 2 ? "n" : kredki[0], gr = 4, biez = null, D = Math.min(2, K.DPR()), px = 0; const c = h("canvas.blok-papier", { "aria-label": "Kartka do rysowania", role: "img" }), staly = document.createElement("canvas"); const skala = () => px / szer;
-  const ops = (o) => K.kreski([o], { skala: skala(), ziarno: 1, drzenie: 0 }); const g = c.getContext("2d");
-  function calosc() { const s = staly.getContext("2d"); s.clearRect(0, 0, staly.width, staly.height); K.naloz(s, K.kreski(kreski, { skala: skala(), ziarno: 1, drzenie: kreski._los ? 1 : 0 }), { dpr: D }); g.clearRect(0, 0, c.width, c.height); g.drawImage(staly, 0, 0); }
-  function rozmiar() { const w = Math.min(maxPx, c.parentElement?.clientWidth || maxPx); if (!w || w === px) return; px = w; c.style.width = w + "px"; c.style.height = (w * wys) / szer + "px"; c.width = staly.width = Math.round(w * D); c.height = staly.height = Math.round((w * wys * D) / szer); calosc(); }
+  const ops = (o) => K.kreski([o], { skala: skala(), ziarno: 1, drzenie: 0 }); const g = c.getContext("2d"); const zach = h("div.blok-zacheta", { "aria-hidden": "true" }, zacheta), pokazZach = () => (zach.hidden = !zacheta || !!kreski.length || !!biez);
+  function calosc() { pokazZach(); const s = staly.getContext("2d"); s.clearRect(0, 0, staly.width, staly.height); K.naloz(s, K.kreski(kreski, { skala: skala(), ziarno: 1, drzenie: kreski._los ? 1 : 0 }), { dpr: D }); g.clearRect(0, 0, c.width, c.height); g.drawImage(staly, 0, 0); }
+  const najw = () => (typeof maxPx === "function" ? Math.round(maxPx()) : maxPx); function rozmiar() { if (px && !el.isConnected) return removeEventListener("resize", rozmiar); const w = Math.min(najw(), el.clientWidth || najw()); if (!w || w === px) return; px = w; c.style.width = w + "px"; c.style.height = (w * wys) / szer + "px"; c.width = staly.width = Math.round(w * D); c.height = staly.height = Math.round((w * wys * D) / szer); calosc(); }
   const pkt = (e) => { const r = c.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * szer, ((e.clientY - r.top) / r.height) * wys].map((v) => +v.toFixed(1)); };
   const opisB = () => `${biez.k} ${biez.g} M` + biez.p.map((q) => q.join(" ")).join(" L"); let zaplanowane = false;
-  c.addEventListener("pointerdown", (e) => { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch { /* starsze przeglądarki */ } biez = { k: kolor, g: gr, p: [pkt(e)] }; dzwiek("kreska", 100); rys(); });
+  c.addEventListener("pointerdown", (e) => { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch { /* starsze przeglądarki */ } biez = { k: kolor, g: gr, p: [pkt(e)] }; pokazZach(); dzwiek("kreska", 100); rys(); });
   c.addEventListener("pointermove", (e) => { if (!biez) return; for (const q of e.getCoalescedEvents?.() ?? [e]) { const [x, y] = pkt(q), [a, b] = biez.p[biez.p.length - 1]; if (Math.hypot(x - a, y - b) > 0.8) biez.p.push([x, y]); } if (Math.random() < 0.12) dzwiek("kreska", 100); if (!zaplanowane) { zaplanowane = true; requestAnimationFrame(() => { zaplanowane = false; rys(); }); } if (biez.p.length > 90) koniec(true); });
   const rys = () => { if (!biez) return; g.clearRect(0, 0, c.width, c.height); g.drawImage(staly, 0, 0); K.naloz(g, ops(opisB()), { dpr: D }); };
   function koniec(dalej) { if (!biez) return; const o = opisB(), ost = biez.p[biez.p.length - 1]; kreski.push(o); kreski._los = false; K.naloz(staly.getContext("2d"), ops(o), { dpr: D }); g.clearRect(0, 0, c.width, c.height); g.drawImage(staly, 0, 0); biez = dalej === true ? { k: kolor, g: gr, p: [ost] } : null; onZmiana([...kreski], true); }
   for (const z of ["pointerup", "pointercancel"]) c.addEventListener(z, () => koniec(false));
   const wybory = kredki.map((k) => h("button.kredka", { type: "button", "aria-label": "Kredka " + KREDKI[k], "aria-pressed": String(k === kolor), styl: `--k:${K.KOLORY[k]}`, onclick: (e) => { kolor = k; for (const x of wybory) x.setAttribute("aria-pressed", String(x === e.currentTarget)); dzwiek("klik"); } }));
-  const el = h("div.blok", {}, h("div.blok-kartka", {}, c), h("div.kredki", { role: "group", "aria-label": "Kredki" }, wybory, h("button.maly", { type: "button", onclick: () => { kreski.pop(); calosc(); onZmiana([...kreski], true); dzwiek("klik"); } }, "cofnij"), h("button.maly", { type: "button", onclick: () => { kreski = []; calosc(); onZmiana([], true); dzwiek("strona"); } }, "wyczyść")));
-  new ResizeObserver(rozmiar).observe(el); requestAnimationFrame(rozmiar);
-  return { el, ustaw: (op, los = false) => { kreski = [...op]; kreski._los = los; calosc(); onZmiana([...kreski], false); }, async narysuj(op, ms = 900) { kreski = [...op]; kreski._los = true; onZmiana([...kreski], false); if (!px) return; const ja = (this._t = {}), kr = K.kreski(kreski, { skala: skala(), ziarno: 1 }), dl = K.dlugosc(kr), t0 = performance.now(); dzwiek("kreska", ms); staly.getContext("2d").clearRect(0, 0, staly.width, staly.height); await new Promise((ok) => { const f = (t) => { if (this._t !== ja || biez) return ok(); const p = malyRuch() ? 1 : Math.min(1, (t - t0) / ms); g.clearRect(0, 0, c.width, c.height); K.naloz(g, kr, { dpr: D, postep: p, dl }); p < 1 ? requestAnimationFrame(f) : ok(); }; requestAnimationFrame(f); }); K.naloz(staly.getContext("2d"), kr, { dpr: D }); }, puste: () => !kreski.length, kreski: () => [...kreski] };
+  const el = h("div.blok", {}, h("div.blok-kartka", {}, c, zach), h("div.kredki", { role: "group", "aria-label": "Kredki" }, wybory, h("button.maly", { type: "button", onclick: () => { kreski.pop(); calosc(); onZmiana([...kreski], true); dzwiek("klik"); } }, "cofnij"), h("button.maly", { type: "button", onclick: () => { kreski = []; calosc(); onZmiana([], true); dzwiek("strona"); } }, "wyczyść")));
+  new ResizeObserver(rozmiar).observe(el); addEventListener("resize", rozmiar); requestAnimationFrame(rozmiar);
+  return { el, ustaw: (op, los = false) => { kreski = [...op]; kreski._los = los; calosc(); onZmiana([...kreski], false); }, async narysuj(op, ms = 900) { kreski = [...op]; kreski._los = true; pokazZach(); onZmiana([...kreski], false); if (!px) return; const ja = (this._t = {}), kr = K.kreski(kreski, { skala: skala(), ziarno: 1 }), dl = K.dlugosc(kr), t0 = performance.now(); dzwiek("kreska", ms); staly.getContext("2d").clearRect(0, 0, staly.width, staly.height); await new Promise((ok) => { const f = (t) => { if (this._t !== ja || biez) return ok(); const p = malyRuch() ? 1 : Math.min(1, (t - t0) / ms); g.clearRect(0, 0, c.width, c.height); K.naloz(g, kr, { dpr: D, postep: p, dl }); p < 1 ? requestAnimationFrame(f) : ok(); }; requestAnimationFrame(f); }); K.naloz(staly.getContext("2d"), kr, { dpr: D }); }, puste: () => !kreski.length, kreski: () => [...kreski] };
 }
 
 // Znaczniki na karcie gracza (strona 6 PDF-a): koło godzin, Guzy, Wkurzenie.

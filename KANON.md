@@ -1,8 +1,15 @@
 # KANON — SAM w DOMu, wersja cyfrowa
 
-**Jedno zdanie:** dla autora papierowej gry i jego znajomych — cyfrowa wersja „SAM w DOMu", w której całą partię (od poranka do finału) rozgrywa się na telefonie albo komputerze w kwadrans, bez instrukcji i bez internetu. Udało się, jeśli autor rozpoznaje w niej swoje rysunki i swoje zasady i kończy pierwszą partię bez pytań.
+**Jedno zdanie:** dla autora papierowej gry i jego znajomych — cyfrowa wersja „SAM w DOMu", w której całą partię (od poranka do finału) rozgrywa się na telefonie albo komputerze, bez instrukcji i bez internetu. Udało się, jeśli autor rozpoznaje w niej swoje rysunki i swoje zasady i kończy pierwszą partię bez pytań.
 
 Rodzaj: **próba** (jednorazowa niespodzianka na święta). Po pokazaniu właściciel decyduje: rozwijamy czy zostaje.
+
+## 0. Komputer pilnuje zasad, wymyśla gracz (właściciel 25.12.2026: „Tak” dla wersji 1.1, po uwagach autora)
+- Najpierw pusta kartka, gotowiec dopiero na prośbę: portret, własny powód, imiona bandytów, pułapki (rysunek i nazwa).
+- „Opisz…” z zasad (poranek, zakupy, użycie przedmiotu, przynęta) to moment gry: główny przycisk czeka na zdanie, obok jest małe „pomiń opis”. Kto opisał sam, nie dostaje do tego żartu gry.
+- Słowa gracza są niebieskie w „WAŻNYCH notatkach” i mają pierwszeństwo na pamiątce.
+- Czego gracz nie wymyśli, podpowie gra: nikt nie utyka na pustej kartce, a kto chce grać szybko, klika podpowiedzi.
+- Nowych żartów i treści nie dopisujemy bez autora (80% słów w wersji 1.0 napisało AI).
 
 ## 1. Zasady są autora
 Autor papierowej gry podpisuje się **jaszkin** (małą literą; potwierdził właściciel 24.12.2026). W podpisie na stronie 1 „k” wygląda jak h, a „n” jak v, dlatego na ekranie tytułowym obok oryginalnego rysunku stoi czytelne „jaszkin”.
@@ -44,7 +51,8 @@ Porównane z trzema niezależnymi odczytami zasad. Te same punkty widzi gracz w 
 10. Bandyci sprawdzili poddasze i nie mają dokąd iść: możesz dalej używać akcji (po jednej na turę) albo powiedzieć „nic więcej nie robię" i rzucić na policję.
 11. Wynik 5–6 przy szukaniu bez pułapki do wzmocnienia przepada.
 12. Powodziowi: cała piwnica odpada (pułapki, kryjówka, przynęta). Srebrni: dopóki nie sprawdzą Kuchni i Saloniku, nie idą wyżej, a z piwnicy wchodzą bez rzutu.
-13. „Ustalić najlepszą fabularną opcję": przy każdym ruchu, obok rzutu, można wskazać pokój z niesprawdzonych na tym piętrze.
+13. „Ustalić najlepszą fabularną opcję”: przy każdym ruchu, obok rzutu, można wskazać pokój z niesprawdzonych na tym piętrze (na liście albo na planie).
+14. Pułapka o sile 3 łapie przy każdym wyniku (2 × 3 = 6), więc gra nie każe przy niej rzucać.
 
 ## 2. Obraz jest autora
 - Rysunki: wycięte z PDF-a w oryginale (300 dpi, przezroczystość). Nowe elementy rysuje „kredka" (`kredka.js`) tymi samymi kolorami i ziarnem.
